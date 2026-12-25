@@ -1,0 +1,22 @@
+{
+  "name": "journex",
+  "productName": "Journex",
+  "version": "1.2.0",
+  "description": "Journex - jurnal trading desktop",
+  "author": "Journex",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": { "electron": "latest", "electron-builder": "latest" },
+  "build": {
+    "appId": "com.journex.app",
+    "productName": "Journex",
+    "files": ["main.js", "preload.js", "app/**"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "deleteAppDataOnUninstall": false },
+    "mac": { "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "category": "public.app-category.finance", "identity": "-" }
+  }
+}
